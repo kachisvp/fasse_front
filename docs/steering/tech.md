@@ -12,7 +12,7 @@
 | 機密情報の保存 | `flutter_secure_storage` | JWT を保存する |
 | ログ | `logger` | 共通ロガーは `lib/shared/logging/app_logger.dart` の `appLogger` |
 | 日付・数値書式 | `intl` | |
-| 状態管理 | `setState` | 画面遷移は `Navigator.push` / `pop` |
+| 状態管理 | `setState` | 画面遷移は作業領域の `Navigator` で `push` / `pop` する(structure.md「3. 画面の実装パターン」参照) |
 | 静的解析 | `flutter_lints` | 設定は `analysis_options.yaml` |
 | テスト | `flutter_test`、`package:http/testing.dart` の `MockClient` | |
 
@@ -47,6 +47,8 @@
 - 認証情報(AccessKey、JWT 等)はソースコードに直書きしない。JWT は `flutter_secure_storage` に保存し、`SharedPreferences` 等に平文で保存しない
 - 通信は HTTPS を使う。ただしローカル API サーバー(`localhost`)への接続は例外とする
 - API エラー(200 番台以外のステータス、レスポンス形式の不一致)は `ApiException` に変換し、画面には分かりやすいメッセージと再試行ボタン(`ErrorView`)を表示する。生の例外メッセージは画面に出さない
+- 例外の内部詳細(Dart の例外メッセージ、スタックトレース)はログにだけ出力し、`ApiException` のメッセージや画面には含めない
+- 予期しない例外は `main.dart` で `FlutterError.onError` と `PlatformDispatcher.instance.onError` を設定して捕捉し、ERROR レベルでログに出力する
 - ログは `appLogger` で出力し、`print` / `debugPrint` を使わない。ログに AccessKey・JWT 等の機密情報を含めない
 - 単体テストで設定値を切り替えられるよう、依存(`AuthSession`、`http.Client`、認証無効モードの判定値等)はコンストラクタ引数で受け取り、省略時は既定のインスタンスを使う
 - セキュリティ、ログ、例外処理、テストのルールは、ルートおよび本リポジトリの `CLAUDE.md` に従う
