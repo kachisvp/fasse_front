@@ -12,10 +12,10 @@ import 'api_exception.dart';
 ///
 /// `attachAuth: true`（デフォルト）の場合、[authSession] のJWTを`Authorization`ヘッダーへ付与し、
 /// 401応答時はAccessKeyでの自動再取得・失敗時のログイン誘導を行う
-/// （docs/spec/purchase-sales-frontend/design.md「JWTの付与・失効時の挙動」参照）。
+/// （docs/specs/purchase-sales-frontend/design.md「JWTの付与・失効時の挙動」参照）。
 /// ルートA/ルートB自身（[AuthRepository]内部）は認証対象外のため`attachAuth: false`で呼び出す。
 /// 認証無効モード（[authDisabled]）では、JWTの付与・401時の再取得をいずれも行わない
-/// （docs/spec/purchase-sales-frontend/design.md「認証無効モード（ローカル開発用）」参照）。
+/// （docs/specs/purchase-sales-frontend/design.md「認証無効モード（ローカル開発用）」参照）。
 class ApiClient {
   ApiClient({
     http.Client? httpClient,
@@ -45,36 +45,50 @@ class ApiClient {
     final query = queryParameters?.entries
         .where((e) => e.value.isNotEmpty)
         .fold<Map<String, String>>({}, (map, e) => map..[e.key] = e.value);
-    return Uri.parse('${AppConfig.apiBaseUrl}$path').replace(
-      queryParameters: (query == null || query.isEmpty) ? null : query,
-    );
+    return Uri.parse(
+      '${AppConfig.apiBaseUrl}$path',
+    ).replace(queryParameters: (query == null || query.isEmpty) ? null : query);
   }
 
-  Future<dynamic> get(String path, {Map<String, String>? queryParameters}) async {
+  Future<dynamic> get(
+    String path, {
+    Map<String, String>? queryParameters,
+  }) async {
     final response = await _send(
-      () async => _httpClient.get(_uri(path, queryParameters), headers: await _headers()),
+      () async => _httpClient.get(
+        _uri(path, queryParameters),
+        headers: await _headers(),
+      ),
     );
     return _decodeBody(response);
   }
 
   Future<dynamic> post(String path, {Object? body}) async {
     final response = await _send(
-      () async =>
-          _httpClient.post(_uri(path), headers: await _headers(_jsonHeaders), body: jsonEncode(body)),
+      () async => _httpClient.post(
+        _uri(path),
+        headers: await _headers(_jsonHeaders),
+        body: jsonEncode(body),
+      ),
     );
     return _decodeBody(response);
   }
 
   Future<dynamic> put(String path, {Object? body}) async {
     final response = await _send(
-      () async =>
-          _httpClient.put(_uri(path), headers: await _headers(_jsonHeaders), body: jsonEncode(body)),
+      () async => _httpClient.put(
+        _uri(path),
+        headers: await _headers(_jsonHeaders),
+        body: jsonEncode(body),
+      ),
     );
     return _decodeBody(response);
   }
 
   Future<void> delete(String path) async {
-    await _send(() async => _httpClient.delete(_uri(path), headers: await _headers()));
+    await _send(
+      () async => _httpClient.delete(_uri(path), headers: await _headers()),
+    );
   }
 
   Future<Map<String, String>> _headers([Map<String, String>? base]) async {
@@ -85,7 +99,10 @@ class ApiClient {
     return headers;
   }
 
-  Future<http.Response> _send(Future<http.Response> Function() request, {bool isRetry = false}) async {
+  Future<http.Response> _send(
+    Future<http.Response> Function() request, {
+    bool isRetry = false,
+  }) async {
     late final http.Response response;
     try {
       response = await request();

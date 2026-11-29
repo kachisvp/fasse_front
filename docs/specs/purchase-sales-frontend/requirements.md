@@ -51,7 +51,7 @@ fasse_infra で構築した REST API を利用し、Flutter から仕入・売�
 
 ## 認証
 
-認証基盤（JWT発行API・KMS署名・Cognito）自体の仕様は `../../../fasse_infra/docs/spec/authentication/` を参照する。本節では、フロントエンド（Flutter Web）が満たすべき要件のみを記載する。
+認証基盤（JWT発行API・KMS署名・Cognito）自体の仕様は `../../../fasse_infra/docs/specs/authentication/` を参照する。本節では、フロントエンド（Flutter Web）が満たすべき要件のみを記載する。
 
 - アプリ起動時、以下の順序でJWT取得を試みる
   1. Cognitoログインからの復帰（認可コードを受信した状態）であれば、認可コードをCognito Token EndpointでID Tokenに交換し、fasse_infraのルートB（`POST /auth/token/cognito`）でJWTを取得する

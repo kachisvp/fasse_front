@@ -5,7 +5,7 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 
 /// Cognito Hosted UI（Authorization Code Grant）向けのPKCEペア。
-/// docs/spec/purchase-sales-frontend/design.md「PKCE」参照。
+/// docs/specs/purchase-sales-frontend/design.md「PKCE」参照。
 class PkcePair {
   PkcePair({required this.codeVerifier, required this.codeChallenge});
 
@@ -27,6 +27,8 @@ String generateOAuthState() => _randomUrlSafeString(16);
 
 String _randomUrlSafeString(int byteLength) {
   final random = Random.secure();
-  final bytes = Uint8List.fromList(List.generate(byteLength, (_) => random.nextInt(256)));
+  final bytes = Uint8List.fromList(
+    List.generate(byteLength, (_) => random.nextInt(256)),
+  );
   return base64UrlEncode(bytes).replaceAll('=', '');
 }

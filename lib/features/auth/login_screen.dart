@@ -4,7 +4,7 @@ import '../../shared/widgets/primary_menu_button.dart';
 import 'auth_session.dart';
 
 /// AccessKeyが未設定、またはAccessKeyでのJWT取得に失敗した場合に表示するログイン画面。
-/// docs/spec/purchase-sales-frontend/design.md「認証」参照。
+/// docs/specs/purchase-sales-frontend/design.md「認証」参照。
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 

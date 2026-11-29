@@ -34,7 +34,7 @@ Flutter アプリを feature-first で整理し、API 呼び出しは `lib/confi
 
 ## 認証
 
-認証基盤（JWT発行API・KMS署名・Cognitoとの連携）自体の設計は `../../../fasse_infra/docs/spec/authentication/` のdesign.md/requirements.mdを参照する。本節ではFlutter Web側の実装方針を記載する。
+認証基盤（JWT発行API・KMS署名・Cognitoとの連携）自体の設計は `../../../fasse_infra/docs/specs/authentication/` のdesign.md/requirements.mdを参照する。本節ではFlutter Web側の実装方針を記載する。
 
 ### 起動時のフロー
 

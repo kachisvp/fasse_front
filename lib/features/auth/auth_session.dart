@@ -11,12 +11,15 @@ enum AuthStatus { loading, authenticated, needsLogin }
 /// アプリ全体の認証状態を管理する。
 /// 起動時のJWT取得判定・401時の再取得/ログイン誘導を`ApiClient`と`AuthGate`から共有するため、
 /// `appLogger`と同様にトップレベルの単一インスタンス（[authSession]）として扱う。
-/// フロー詳細は docs/spec/purchase-sales-frontend/design.md「認証」参照。
+/// フロー詳細は docs/specs/purchase-sales-frontend/design.md「認証」参照。
 class AuthSession extends ChangeNotifier {
-  AuthSession({AuthRepository? repository, JwtStore? jwtStore, bool? authDisabled})
-    : _repository = repository ?? AuthRepository(),
-      _jwtStore = jwtStore ?? JwtStore(),
-      authDisabled = authDisabled ?? AppConfig.authDisabled;
+  AuthSession({
+    AuthRepository? repository,
+    JwtStore? jwtStore,
+    bool? authDisabled,
+  }) : _repository = repository ?? AuthRepository(),
+       _jwtStore = jwtStore ?? JwtStore(),
+       authDisabled = authDisabled ?? AppConfig.authDisabled;
 
   final AuthRepository _repository;
   final JwtStore _jwtStore;
