@@ -188,7 +188,7 @@ lib/
 ## 環境変数
 
 ```bash
-flutter run --dart-define=API_BASE_URL=https://<api-id>.execute-api.<region>.amazonaws.com/stg
+flutter run --dart-define=API_BASE_URL=https://<<_api_id_>>.execute-api.<<_region_>>.amazonaws.com/stg
 ```
 
 - API のベース URL は `--dart-define=API_BASE_URL=...` を優先する

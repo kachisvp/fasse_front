@@ -44,12 +44,16 @@ brew install git
 
 ### Terminal を開き、version を確認
 
+```
 git --version
+```
 
 ### Git 初期設定
 
-git config --global user.name "Namae Myoji"
-git config --global user.email "_username_@example.com"
+```
+git config --global user.name "<<_git_user_name_>>"
+git config --global user.email "<<_git_user_email_>>"
+```
 
 ## SourceTree
 
@@ -70,7 +74,7 @@ brew install --cask git-credential-manager
 
 ### install
 
-[/Users/_username_/dev/flutter]となる様に保存
+[`/Users/<<_username_>>/dev/flutter`]となる様に保存
 
 ### PATH に追加
 
@@ -144,12 +148,16 @@ Google Chrome がインストールされていないと、[flutter doctor -v]�
 
 ### コマンドプロンプトを開き、version を確認
 
+```
 git --version
+```
 
 ### Git 初期設定
 
-git config --global user.name "Namae Myoji"
-git config --global user.email "_username_@example.com"
+```
+git config --global user.name "<<_git_user_name_>>"
+git config --global user.email "<<_git_user_email_>>"
+```
 
 ## TortoiseGit
 
@@ -161,11 +169,13 @@ git config --global user.email "_username_@example.com"
 
 ### install
 
-[C:\Users\'_username_'\dev\flutter\]となる様に保存
+[`C:\Users\<<_username_>>\dev\flutter\`]となる様に保存
 
 ### システム環境変数に以下を追加
 
-PATH=%PATH%;"C:\Users\'_username_'\dev\flutter\bin"
+```
+PATH=%PATH%;"C:\Users\<<_username_>>\dev\flutter\bin"
+```
 
 ### Flutter が利用可能になっていることを確認
 
@@ -191,8 +201,8 @@ flutter doctor -v
 
 ```
 {
-    // "http.proxy": "http://_domain_:8080",
-    // "https.proxy": "http://_domain_:8080",
+    // "http.proxy": "http://<<_proxy_>>:8080",
+    // "https.proxy": "http://<<_proxy_>>:8080",
     // "http.proxyStrictSSL": false
 }
 ```
