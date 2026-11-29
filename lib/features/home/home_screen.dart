@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../master_maintenance/master_maintenance_screen.dart';
 import '../purchases/purchases_list_screen.dart';

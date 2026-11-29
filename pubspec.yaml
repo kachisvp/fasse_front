@@ -4,7 +4,8 @@ publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.11.4
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
@@ -17,6 +18,7 @@ dependencies:
   flutter_secure_storage: ^10.3.1
   flutter_web_auth_2: ^5.0.3
   crypto: ^3.0.7
+  material_ui: ^1.11.1
 
 dev_dependencies:
   flutter_test:

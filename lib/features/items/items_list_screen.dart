@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../shared/widgets/async_value_builder.dart';
 import '../../shared/widgets/confirm_dialog.dart';

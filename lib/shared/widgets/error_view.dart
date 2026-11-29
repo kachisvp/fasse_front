@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// API エラー時に、ユーザーへ分かりやすいメッセージと再試行操作を表示する。
 class ErrorView extends StatelessWidget {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../shared/tax/tax_amount_calculator.dart';
 import '../../shared/tax/tax_rate_resolver.dart';

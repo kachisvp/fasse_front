@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Home / MasterMaintenance 画面などで使う、縦に並べて配置する主要機能選択ボタン。
 class PrimaryMenuButton extends StatelessWidget {
