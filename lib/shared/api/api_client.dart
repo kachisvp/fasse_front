@@ -12,10 +12,10 @@ import 'api_exception.dart';
 ///
 /// `attachAuth: true`（デフォルト）の場合、[authSession] のJWTを`Authorization`ヘッダーへ付与し、
 /// 401応答時はAccessKeyでの自動再取得・失敗時のログイン誘導を行う
-/// （docs/specs/purchase-sales-frontend/design.md「JWTの付与・失効時の挙動」参照）。
+/// （docs/specs/authentication/design.md「5. JWT の付与と 401 時の動作」参照）。
 /// ルートA/ルートB自身（[AuthRepository]内部）は認証対象外のため`attachAuth: false`で呼び出す。
 /// 認証無効モード（[authDisabled]）では、JWTの付与・401時の再取得をいずれも行わない
-/// （docs/specs/purchase-sales-frontend/design.md「認証無効モード（ローカル開発用）」参照）。
+/// （docs/specs/authentication/design.md「6. 認証無効モード」参照）。
 class ApiClient {
   ApiClient({
     http.Client? httpClient,

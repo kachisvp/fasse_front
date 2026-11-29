@@ -1,7 +1,7 @@
 {
   // 起動後、Chrome で http://localhost:5000 を開く
   // fasse_back 接続時はローカルの fasse_back が認証不要のため、DISABLE_AUTH=true で認証処理をスキップする
-  // （docs/specs/purchase-sales-frontend/design.md「認証無効モード（ローカル開発用）」参照）
+  // （docs/specs/authentication/design.md「6. 認証無効モード」参照）
   "version": "0.2.0",
   "configurations": [
     {
@@ -24,7 +24,7 @@
       "deviceId": "web-server",
       "args": [
         "--web-port=5000",
-        "--dart-define=API_BASE_URL=https://ut8q9ugul0.execute-api.ap-northeast-1.amazonaws.com/stg/"
+        "--dart-define=API_BASE_URL=https://ut8q9ugul0.execute-api.ap-northeast-1.amazonaws.com/stg"
       ]
     }
   ]

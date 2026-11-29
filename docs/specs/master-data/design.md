@@ -33,8 +33,8 @@
 
 ### 1.4 `FormPage`(`lib/shared/widgets/form_page.dart`)
 
-- 引数: `title`、`body`(入力欄)、`submitLabel`(「登録」または「更新」)、`onSubmit`、`submitting`
-- 上部にタイトル、中央に入力欄(縦スクロール、最大幅 720px)、下部左寄せに `submitLabel` のボタンと [キャンセル] をこの順に置く(入力欄の左端と揃える)
+- 引数: `title`、`body`(入力欄)、`submitLabel`(「登録」または「更新」)、`onSubmit`、`submitting`、`maxBodyWidth`(省略時 720px)
+- 上部にタイトル、中央に入力欄(縦スクロール、最大幅 `maxBodyWidth`)、下部左寄せに `submitLabel` のボタンと [キャンセル] をこの順に置く(入力欄の左端と揃える)
 - [キャンセル] は作業領域の `Navigator` を `pop(false)` する
 - `submitting == true` の間は両ボタンを無効にする
 

@@ -11,16 +11,25 @@ class TaxRatesApi {
   Future<List<TaxRate>> list({TaxCategory? taxCategory}) async {
     final result = await _client.get(
       '/tax-rates',
-      queryParameters: taxCategory == null ? null : {'tax_category': taxCategory.apiValue},
+      queryParameters: taxCategory == null
+          ? null
+          : {'tax_category': taxCategory.apiValue},
     ) as List<dynamic>;
     return parseApiResponse(
-      () => result.map((e) => TaxRate.fromJson(e as Map<String, dynamic>)).toList(),
+      () => result
+          .map((e) => TaxRate.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
   }
 
   Future<TaxRate> create(TaxRate taxRate) async {
-    final result = await _client.post('/tax-rates', body: taxRate.toCreateJson());
-    return parseApiResponse(() => TaxRate.fromJson(result as Map<String, dynamic>));
+    final result = await _client.post(
+      '/tax-rates',
+      body: taxRate.toCreateJson(),
+    );
+    return parseApiResponse(
+      () => TaxRate.fromJson(result as Map<String, dynamic>),
+    );
   }
 
   Future<TaxRate> update(TaxRate taxRate) async {
@@ -28,7 +37,9 @@ class TaxRatesApi {
       '/tax-rates/${taxRate.taxCategory.apiValue}/${taxRate.validFrom}',
       body: taxRate.toUpdateJson(),
     );
-    return parseApiResponse(() => TaxRate.fromJson(result as Map<String, dynamic>));
+    return parseApiResponse(
+      () => TaxRate.fromJson(result as Map<String, dynamic>),
+    );
   }
 
   Future<void> delete(TaxCategory taxCategory, String validFrom) =>

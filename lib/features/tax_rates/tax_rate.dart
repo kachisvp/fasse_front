@@ -22,6 +22,7 @@ class TaxRate {
   final TaxCategory taxCategory;
   final String description;
   final num rate;
+
   /// ISO8601日付文字列（例: 2026-07-13）
   final String validFrom;
   final String? validTo;
@@ -37,10 +38,6 @@ class TaxRate {
   }
 
   Map<String, dynamic> toUpdateJson() {
-    return {
-      'description': description,
-      'rate': rate,
-      'valid_to': validTo,
-    };
+    return {'description': description, 'rate': rate, 'valid_to': validTo};
   }
 }

@@ -10,7 +10,7 @@ import '../../shared/logging/app_logger.dart';
 import 'pkce.dart';
 
 /// fasse_infraのJWT発行API（ルートA/ルートB）とCognito Hosted UIを呼び出す。
-/// 認証方式の詳細は ../../../fasse_infra/docs/specs/authentication/ を参照。
+/// 認証方式の詳細は fasse_infra/docs/specs/authentication/ を参照。
 class AuthRepository {
   AuthRepository({ApiClient? apiClient, http.Client? httpClient})
     : _apiClient = apiClient ?? ApiClient(attachAuth: false),
@@ -20,7 +20,7 @@ class AuthRepository {
   final http.Client _httpClient;
 
   /// Cognitoからのredirect先。Flutterのルーティングとは独立した静的ページとする
-  /// （docs/specs/purchase-sales-frontend/design.md「Cognito Hosted UIとの連携」参照）。
+  /// （docs/specs/authentication/design.md「3. Cognito Hosted UI との連携」参照）。
   String get _redirectUri => '${Uri.base.origin}/auth_callback.html';
 
   /// ルートA（AccessKey）: `.env`のAccessKeyでJWTを取得する。

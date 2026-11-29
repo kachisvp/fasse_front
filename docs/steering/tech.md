@@ -38,6 +38,7 @@
 | `DISABLE_AUTH` | `--dart-define` のみ | リリースビルドでは指定しても常に無効 |
 
 - 設定値の読み込みは `lib/config/app_config.dart`(`AppConfig`)に集約する
+- `API_BASE_URL` は末尾に `/` を付けずに指定する(API のパスは `/items` のように `/` から始まり、そのまま連結するため)
 - `.env` は Git 管理外とし、項目の雛形は `.env.dummy` で管理する
 - `.env` は `pubspec.yaml` の `assets` に含まれ、ビルド成果物に同梱される。そのため、stg 向けにビルドするときは `.env` に実際の AccessKey を含めない
 - 認証の有効・無効のように、成果物の安全性に関わる設定は `--dart-define`(コンパイル時定数)でのみ受け付け、`.env` からは読み込まない
@@ -68,7 +69,7 @@ flutter run -d web-server --web-port=5000 \
 
 # stg に接続
 flutter run -d web-server --web-port=5000 \
-  --dart-define=API_BASE_URL=https://<api-id>.execute-api.<region>.amazonaws.com/stg/
+  --dart-define=API_BASE_URL=https://<api-id>.execute-api.<region>.amazonaws.com/stg
 
 # stg 向けビルド
 flutter build web --dart-define=API_BASE_URL=...

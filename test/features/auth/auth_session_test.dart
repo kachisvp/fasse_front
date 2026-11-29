@@ -48,7 +48,11 @@ void main() {
     test('bootstrapでJWTを取得せずに即authenticatedとなる', () async {
       final store = FakeJwtStore();
       final repository = FakeAuthRepository(accessKeyJwt: 'jwt');
-      final session = AuthSession(repository: repository, jwtStore: store, authDisabled: true);
+      final session = AuthSession(
+        repository: repository,
+        jwtStore: store,
+        authDisabled: true,
+      );
 
       await session.bootstrap();
 
@@ -60,7 +64,11 @@ void main() {
     test('handleUnauthorizedはfalseを返し、ログイン画面へ遷移させない', () async {
       final store = FakeJwtStore();
       final repository = FakeAuthRepository(accessKeyJwt: 'jwt');
-      final session = AuthSession(repository: repository, jwtStore: store, authDisabled: true);
+      final session = AuthSession(
+        repository: repository,
+        jwtStore: store,
+        authDisabled: true,
+      );
       await session.bootstrap();
 
       final recovered = await session.handleUnauthorized();
@@ -76,7 +84,11 @@ void main() {
     test('保存済みの有効なJWTがあれば再利用する', () async {
       final store = FakeJwtStore(validJwt: 'stored');
       final repository = FakeAuthRepository();
-      final session = AuthSession(repository: repository, jwtStore: store, authDisabled: false);
+      final session = AuthSession(
+        repository: repository,
+        jwtStore: store,
+        authDisabled: false,
+      );
 
       await session.bootstrap();
 
@@ -87,7 +99,11 @@ void main() {
     test('保存済みJWTが無くAccessKeyで取得できれば保存してauthenticatedとなる', () async {
       final store = FakeJwtStore();
       final repository = FakeAuthRepository(accessKeyJwt: 'issued');
-      final session = AuthSession(repository: repository, jwtStore: store, authDisabled: false);
+      final session = AuthSession(
+        repository: repository,
+        jwtStore: store,
+        authDisabled: false,
+      );
 
       await session.bootstrap();
 

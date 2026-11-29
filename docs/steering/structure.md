@@ -81,7 +81,7 @@ fasse_front/
 | 画面クラス | `<Name>ListScreen` / `<Name>FormScreen` | `PurchasesListScreen` |
 | API クラス | `<Names>Api` | `TaxRatesApi` |
 | JSON のキー | API 仕様に合わせてスネークケース | `purchase_date` |
-| `docs/specs/` のフォルダ名 | ケバブケース | `purchase-sales-frontend` |
+| `docs/specs/` のフォルダ名 | ケバブケース | `tax-calculation` |
 
 ## 6. コーディング規約
 

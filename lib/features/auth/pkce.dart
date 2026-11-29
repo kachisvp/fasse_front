@@ -5,7 +5,7 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 
 /// Cognito Hosted UI（Authorization Code Grant）向けのPKCEペア。
-/// docs/specs/purchase-sales-frontend/design.md「PKCE」参照。
+/// docs/specs/authentication/design.md「4. PKCE」参照。
 class PkcePair {
   PkcePair({required this.codeVerifier, required this.codeChallenge});
 

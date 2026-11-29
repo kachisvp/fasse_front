@@ -1,46 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../master_maintenance/master_maintenance_screen.dart';
-import '../purchases/purchases_list_screen.dart';
-import '../sales/sales_list_screen.dart';
-import '../../shared/widgets/primary_menu_button.dart';
-
+/// ログイン後に作業領域へ最初に表示するホーム画面。
+/// docs/specs/side-menu/design.md「5. HomeScreen」参照。
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
+  static const String guideText = '左のメニューから業務を選択してください';
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Fasse 仕入・売上管理')),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              PrimaryMenuButton(
-                label: '仕入伝票',
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const PurchasesListScreen()),
-                ),
-              ),
-              const SizedBox(height: 16),
-              PrimaryMenuButton(
-                label: '売上伝票',
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const SalesListScreen()),
-                ),
-              ),
-              const SizedBox(height: 16),
-              PrimaryMenuButton(
-                label: 'マスタメンテナンス',
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const MasterMaintenanceScreen()),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+    return Center(
+      child: Text(guideText, style: Theme.of(context).textTheme.titleMedium),
     );
   }
 }

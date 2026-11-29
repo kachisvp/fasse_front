@@ -61,7 +61,9 @@ void main() {
 
       await expectLater(
         client.get('/items'),
-        throwsA(isA<ApiException>().having((e) => e.statusCode, 'statusCode', 401)),
+        throwsA(
+          isA<ApiException>().having((e) => e.statusCode, 'statusCode', 401),
+        ),
       );
       expect(session.handleUnauthorizedCount, 0);
       expect(requestCount, 1);
@@ -91,7 +93,9 @@ void main() {
       final client = ApiClient(
         httpClient: MockClient((request) async {
           requestCount++;
-          return requestCount == 1 ? http.Response('', 401) : http.Response('[]', 200);
+          return requestCount == 1
+              ? http.Response('', 401)
+              : http.Response('[]', 200);
         }),
         authDisabled: false,
         session: session,
@@ -99,6 +103,45 @@ void main() {
 
       await client.get('/items');
 
+      expect(session.handleUnauthorizedCount, 1);
+      expect(requestCount, 2);
+    });
+
+    test('401時に再取得に失敗した場合はリトライせずApiExceptionを送出する', () async {
+      final session = FakeAuthSession(jwt: 'jwt', recover: false);
+      var requestCount = 0;
+      final client = ApiClient(
+        httpClient: MockClient((request) async {
+          requestCount++;
+          return http.Response('', 401);
+        }),
+        authDisabled: false,
+        session: session,
+      );
+
+      await expectLater(
+        client.get('/items'),
+        throwsA(
+          isA<ApiException>().having((e) => e.statusCode, 'statusCode', 401),
+        ),
+      );
+      expect(session.handleUnauthorizedCount, 1);
+      expect(requestCount, 1);
+    });
+
+    test('リトライ後も401の場合は再度の再取得をせずApiExceptionを送出する', () async {
+      final session = FakeAuthSession(jwt: 'jwt', recover: true);
+      var requestCount = 0;
+      final client = ApiClient(
+        httpClient: MockClient((request) async {
+          requestCount++;
+          return http.Response('', 401);
+        }),
+        authDisabled: false,
+        session: session,
+      );
+
+      await expectLater(client.get('/items'), throwsA(isA<ApiException>()));
       expect(session.handleUnauthorizedCount, 1);
       expect(requestCount, 2);
     });

@@ -26,8 +26,9 @@ class TaxRateResolver {
 
   Future<num> resolveRate(TaxCategory category, DateTime asOf) async {
     final rates = await (_cache[category] ??= _api.list(taxCategory: category));
-    final applicable = rates.where((r) => !parseIsoDate(r.validFrom).isAfter(asOf)).toList()
-      ..sort((a, b) => b.validFrom.compareTo(a.validFrom));
+    final applicable =
+        rates.where((r) => !parseIsoDate(r.validFrom).isAfter(asOf)).toList()
+          ..sort((a, b) => b.validFrom.compareTo(a.validFrom));
     if (applicable.isEmpty) {
       throw TaxRateNotFoundException(category, asOf);
     }

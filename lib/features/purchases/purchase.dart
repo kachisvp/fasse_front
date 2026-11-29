@@ -34,6 +34,7 @@ class Purchase {
   final String? id;
   final String? purchaseNo;
   final int supplierId;
+
   /// JST固定のISO8601日付文字列（例: 2026-07-13）
   final String purchaseDate;
   final String? deliveryDate;

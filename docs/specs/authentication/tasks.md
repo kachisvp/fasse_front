@@ -21,16 +21,16 @@
 
 ## 3. 仕様書の参照先の更新
 
-- [ ] コードコメント・`.vscode/launch.json`・`.env.dummy` にある `docs/specs/purchase-sales-frontend/design.md` への参照を、`docs/specs/authentication/design.md` の該当節に置き換える
-- [ ] `lib/features/auth/auth_repository.dart` の `../../../fasse_infra/docs/specs/authentication/` を `fasse_infra/docs/specs/authentication/` に直す(`docs/steering/structure.md` の表記ルール)
+- [x] コードコメント・`.vscode/launch.json`・`.env.dummy` にある `docs/specs/purchase-sales-frontend/design.md` への参照を、`docs/specs/authentication/design.md` の該当節に置き換える
+- [x] `lib/features/auth/auth_repository.dart` の `../../../fasse_infra/docs/specs/authentication/` を `fasse_infra/docs/specs/authentication/` に直す(`docs/steering/structure.md` の表記ルール)
 
 ## 4. テスト
 
 - [x] `test/features/auth/auth_session_test.dart`: 認証無効時に即 `authenticated` になり `JwtStore`・`AuthRepository` が呼ばれない/`handleUnauthorized()` が `false` を返す。認証有効時に保存済み JWT の再利用・AccessKey での取得・`needsLogin` への遷移が動作する
 - [x] `test/shared/api/api_client_test.dart`: 認証無効時に `Authorization` ヘッダーが付かず 401 が `ApiException` になる/認証有効時にヘッダーが付く
-- [ ] `test/shared/api/api_client_test.dart`: 認証有効時の 401 で、再取得に成功すると 1 回だけ再送される/再取得に失敗すると `needsLogin` になる
-- [ ] `test/features/auth/pkce_test.dart`: `code_verifier` の長さと文字種、`code_challenge` が `code_verifier` の SHA-256 の Base64URL(パディングなし)と一致する
-- [ ] `test/features/auth/auth_gate_test.dart`: `AuthStatus` ごとに、ローディング表示・ログイン画面・`child` が表示される
+- [x] `test/shared/api/api_client_test.dart`: 認証有効時の 401 で、再取得に成功すると 1 回だけ再送される/再取得に失敗すると `needsLogin` になる
+- [x] `test/features/auth/pkce_test.dart`: `code_verifier` の長さと文字種、`code_challenge` が `code_verifier` の SHA-256 の Base64URL(パディングなし)と一致する
+- [x] `test/features/auth/auth_gate_test.dart`: `AuthStatus` ごとに、ローディング表示・ログイン画面・`child` が表示される
 
 ## 5. 確認
 

@@ -20,12 +20,12 @@ class AppConfig {
 
   /// 認証無効モード（ローカルAPIサーバー接続用）。`--dart-define=DISABLE_AUTH=true`指定時のみ有効。
   /// `.env`からは読み込まず、リリースビルドでは常に`false`とする
-  /// （docs/specs/purchase-sales-frontend/design.md「認証無効モード（ローカル開発用）」参照）。
+  /// （docs/specs/authentication/design.md「6. 認証無効モード」参照）。
   static const bool authDisabled =
       bool.fromEnvironment('DISABLE_AUTH') && !kReleaseMode;
 
   /// ルートA（AccessKey認証）用のAccessKey。`.env`にのみ保持し、`--dart-define`では注入しない
-  /// （docs/specs/purchase-sales-frontend/design.md「AccessKey（.env）」参照）。
+  /// （docs/specs/authentication/design.md「7. 設定値」参照）。
   /// 未設定の場合はルートAを利用せず、Cognitoログインへフォールバックする。
   static String? get accessKey {
     final value = dotenv.env['ACCESS_KEY'];

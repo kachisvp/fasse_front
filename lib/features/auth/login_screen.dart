@@ -1,10 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../shared/widgets/primary_menu_button.dart';
 import 'auth_session.dart';
 
 /// AccessKeyが未設定、またはAccessKeyでのJWT取得に失敗した場合に表示するログイン画面。
-/// docs/specs/purchase-sales-frontend/design.md「認証」参照。
+/// docs/specs/authentication/design.md「8. ログイン画面」参照。
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
@@ -33,9 +32,9 @@ class LoginScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
               ],
-              PrimaryMenuButton(
-                label: 'Cognitoでログイン',
+              ElevatedButton(
                 onPressed: () => authSession.loginWithCognito(),
+                child: const Text('Cognitoでログイン'),
               ),
             ],
           ),

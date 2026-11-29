@@ -1,14 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../shared/models/tax_category.dart';
+import '../../shared/widgets/form_page.dart';
 import '../../shared/widgets/snackbar.dart';
 import 'menu.dart';
 import 'menus_api.dart';
 
+/// メニューの登録・変更画面。[menu] を渡した場合は変更画面になる。
+/// docs/specs/master-data/requirements.md「4. 登録・変更画面」参照。
 class MenuFormScreen extends StatefulWidget {
-  const MenuFormScreen({super.key, this.menu});
+  const MenuFormScreen({super.key, this.menu, this.api});
 
   final Menu? menu;
+
+  /// テストで差し替えるための引数。省略時は [MenusApi]。
+  final MenusApi? api;
 
   @override
   State<MenuFormScreen> createState() => _MenuFormScreenState();
@@ -16,7 +22,7 @@ class MenuFormScreen extends StatefulWidget {
 
 class _MenuFormScreenState extends State<MenuFormScreen> {
   final _formKey = GlobalKey<FormState>();
-  final MenusApi _api = MenusApi();
+  late final MenusApi _api = widget.api ?? MenusApi();
 
   late final TextEditingController _menuNameController;
   late final TextEditingController _categoryController;
@@ -33,7 +39,9 @@ class _MenuFormScreenState extends State<MenuFormScreen> {
     final menu = widget.menu;
     _menuNameController = TextEditingController(text: menu?.menuName ?? '');
     _categoryController = TextEditingController(text: menu?.category ?? '');
-    _priceController = TextEditingController(text: menu?.standardPrice.toString() ?? '');
+    _priceController = TextEditingController(
+      text: menu?.standardPrice.toString() ?? '',
+    );
     _taxCategory = menu?.taxCategory;
     _isActive = menu?.isActive ?? true;
   }
@@ -47,22 +55,15 @@ class _MenuFormScreenState extends State<MenuFormScreen> {
   }
 
   Future<void> _submit() async {
-    final price = num.tryParse(_priceController.text.trim());
-    if (!_formKey.currentState!.validate() || _taxCategory == null || price == null) {
-      if (_taxCategory == null) {
-        showErrorSnackBar(context, '税区分を選択してください');
-      } else if (price == null) {
-        showErrorSnackBar(context, '標準価格を数値で入力してください');
-      }
-      return;
-    }
+    // バックエンドは必須項目を検証しないため、送信前にクライアント側で検証する
+    if (!_formKey.currentState!.validate()) return;
 
     setState(() => _submitting = true);
     final menu = Menu(
       id: widget.menu?.id,
       menuName: _menuNameController.text.trim(),
       category: _categoryController.text.trim(),
-      standardPrice: price,
+      standardPrice: num.parse(_priceController.text.trim()),
       taxCategory: _taxCategory!,
       isActive: _isActive,
     );
@@ -74,8 +75,15 @@ class _MenuFormScreenState extends State<MenuFormScreen> {
         await _api.create(menu);
       }
       if (mounted) Navigator.of(context).pop(true);
-    } catch (e) {
-      if (mounted) showErrorSnackBar(context, e.toString());
+    } catch (e, stackTrace) {
+      if (mounted) {
+        showErrorSnackBarFor(
+          context,
+          e,
+          fallback: 'メニューの${_isEdit ? '更新' : '登録'}に失敗しました',
+          stackTrace: stackTrace,
+        );
+      }
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -83,55 +91,60 @@ class _MenuFormScreenState extends State<MenuFormScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(_isEdit ? 'メニューの変更' : 'メニューの追加')),
+    return FormPage(
+      title: _isEdit ? 'メニューの変更' : 'メニューの追加',
+      submitLabel: _isEdit ? '更新' : '登録',
+      onSubmit: _submit,
+      submitting: _submitting,
       body: Form(
         key: _formKey,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              TextFormField(
-                controller: _menuNameController,
-                decoration: const InputDecoration(labelText: 'メニュー名 *'),
-                validator: (v) => (v == null || v.trim().isEmpty) ? 'メニュー名を入力してください' : null,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TextFormField(
+              controller: _menuNameController,
+              decoration: const InputDecoration(labelText: 'メニュー名 *'),
+              validator: (v) =>
+                  (v == null || v.trim().isEmpty) ? 'メニュー名を入力してください' : null,
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
+              controller: _categoryController,
+              decoration: const InputDecoration(labelText: 'カテゴリ *'),
+              validator: (v) =>
+                  (v == null || v.trim().isEmpty) ? 'カテゴリを入力してください' : null,
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
+              controller: _priceController,
+              decoration: const InputDecoration(labelText: '標準価格(税抜) *'),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
               ),
-              const SizedBox(height: 12),
-              TextFormField(
-                controller: _categoryController,
-                decoration: const InputDecoration(labelText: 'カテゴリ *'),
-                validator: (v) => (v == null || v.trim().isEmpty) ? 'カテゴリを入力してください' : null,
-              ),
-              const SizedBox(height: 12),
-              TextFormField(
-                controller: _priceController,
-                decoration: const InputDecoration(labelText: '標準価格（税抜） *'),
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                validator: (v) => (v == null || v.trim().isEmpty) ? '標準価格を入力してください' : null,
-              ),
-              const SizedBox(height: 12),
-              DropdownButtonFormField<TaxCategory>(
-                initialValue: _taxCategory,
-                decoration: const InputDecoration(labelText: '税区分 *'),
-                items: TaxCategory.values
-                    .map((c) => DropdownMenuItem(value: c, child: Text(c.label)))
-                    .toList(),
-                onChanged: (v) => setState(() => _taxCategory = v),
-              ),
-              const SizedBox(height: 12),
-              SwitchListTile(
-                title: const Text('有効'),
-                value: _isActive,
-                onChanged: (v) => setState(() => _isActive = v),
-              ),
-              const SizedBox(height: 24),
-              FilledButton(
-                onPressed: _submitting ? null : _submit,
-                child: Text(_isEdit ? '更新' : '登録'),
-              ),
-            ],
-          ),
+              validator: (v) {
+                final text = v?.trim() ?? '';
+                if (text.isEmpty) return '標準価格を入力してください';
+                return num.tryParse(text) == null ? '数値で入力してください' : null;
+              },
+            ),
+            const SizedBox(height: 12),
+            DropdownButtonFormField<TaxCategory>(
+              initialValue: _taxCategory,
+              decoration: const InputDecoration(labelText: '税区分 *'),
+              items: TaxCategory.values
+                  .map((c) => DropdownMenuItem(value: c, child: Text(c.label)))
+                  .toList(),
+              onChanged: (v) => setState(() => _taxCategory = v),
+              validator: (v) => v == null ? '税区分を選択してください' : null,
+            ),
+            const SizedBox(height: 12),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('有効'),
+              value: _isActive,
+              onChanged: (v) => setState(() => _isActive = v),
+            ),
+          ],
         ),
       ),
     );

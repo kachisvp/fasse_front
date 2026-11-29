@@ -40,8 +40,10 @@ class SalesOrder {
 
   final String? id;
   final String? salesNo;
+
   /// JST固定のISO8601日時文字列（例: 2026-07-13T19:30:00+09:00）
   final String salesDatetime;
+
   /// JST固定のISO8601日付文字列（例: 2026-07-13）
   final String businessDate;
   final String? tableNo;

@@ -4,7 +4,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 /// fasse_infraが発行したJWTの保存・有効性チェックを行う。
 class JwtStore {
-  JwtStore({FlutterSecureStorage? storage}) : _storage = storage ?? const FlutterSecureStorage();
+  JwtStore({FlutterSecureStorage? storage})
+    : _storage = storage ?? const FlutterSecureStorage();
 
   static const _key = 'fasse_jwt';
 
@@ -33,9 +34,9 @@ class JwtStore {
     final parts = jwt.split('.');
     if (parts.length != 3) return true;
     try {
-      final payload =
-          jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(parts[1]))))
-              as Map<String, dynamic>;
+      final payload = jsonDecode(
+        utf8.decode(base64Url.decode(base64Url.normalize(parts[1]))),
+      ) as Map<String, dynamic>;
       final exp = payload['exp'];
       if (exp is! int) return true;
       return DateTime.now().millisecondsSinceEpoch >= exp * 1000;

@@ -62,7 +62,7 @@
 
 - 判定値は `AppConfig.authDisabled` = `bool.fromEnvironment('DISABLE_AUTH') && !kReleaseMode` とする。コンパイル時定数であり、`.env` からは読み込まない
 - `AuthSession`・`ApiClient` は、コンストラクタ引数 `authDisabled`(省略時は `AppConfig.authDisabled`)で判定値を受け取る。単体テストで両方のモードを検証するため
-- 同じ理由で、`ApiClient` はコンストラクタ引数 `session`(省略時は `authSession`)、`httpClient` を受け取る
+- 同じ理由で、`ApiClient` はコンストラクタ引数 `session`(省略時は `authSession`)、`httpClient` を受け取る。`AuthGate` もコンストラクタ引数 `session`(省略時は `authSession`)を受け取る
 - 認証無効モードでの動作
   - `AuthSession.bootstrap()`: 「2. 起動時のフロー」の 0 のとおり
   - `AuthSession.handleUnauthorized()`: 呼ばれない前提とするが、呼ばれた場合も状態を変えずに `false` を返す

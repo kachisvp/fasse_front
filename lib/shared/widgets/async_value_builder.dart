@@ -24,7 +24,10 @@ class AsyncValueBuilder<T> extends StatelessWidget {
           return const Center(child: CircularProgressIndicator());
         }
         if (snapshot.hasError) {
-          return ErrorView(message: snapshot.error.toString(), onRetry: onRetry);
+          return ErrorView(
+            message: snapshot.error.toString(),
+            onRetry: onRetry,
+          );
         }
         return builder(context, snapshot.data as T);
       },
