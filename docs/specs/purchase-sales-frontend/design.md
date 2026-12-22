@@ -205,7 +205,7 @@ flutter run --dart-define=API_BASE_URL=https://<<_api_id_>>.execute-api.<<_regio
 ### 認証無効モード（`DISABLE_AUTH`）
 
 ```bash
-flutter run -d web-server --web-port=5000 \
+flutter run -d web-server --web-port=5050 \
   --dart-define=API_BASE_URL=http://localhost:8080 \
   --dart-define=DISABLE_AUTH=true
 ```
