@@ -2,40 +2,40 @@
 
 ## 1. 技術スタック
 
-| 分類 | 技術 | 備考 |
-|---|---|---|
-| フレームワーク | Flutter 3.47 以上 / Dart 3.13 以上 | 主なターゲットは Web。`pubspec.yaml` の `environment` で下限を指定する |
-| UI | `material_ui`(Material 3) | `package:flutter/material.dart` は非推奨のため使わない |
-| HTTP 通信 | `http` | 共通クライアントは `lib/shared/api/api_client.dart` |
-| 設定値 | `--dart-define` / `flutter_dotenv`(`.env`) | 「3. 設定値」参照 |
-| 認証 | `flutter_web_auth_2`(Cognito Hosted UI)、`crypto`(PKCE) | Authorization Code Grant + PKCE |
-| 機密情報の保存 | `flutter_secure_storage` | JWT を保存する |
-| ログ | `logger` | 共通ロガーは `lib/shared/logging/app_logger.dart` の `appLogger` |
-| 日付・数値書式 | `intl` | |
-| 状態管理 | `setState` | 画面遷移は作業領域の `Navigator` で `push` / `pop` する(structure.md「3. 画面の実装パターン」参照) |
-| 静的解析 | `flutter_lints` | 設定は `analysis_options.yaml` |
-| テスト | `flutter_test`、`package:http/testing.dart` の `MockClient` | |
+| 分類           | 技術                                                        | 備考                                                                                               |
+| -------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| フレームワーク | Flutter 3.47 以上 / Dart 3.13 以上                          | 主なターゲットは Web。`pubspec.yaml` の `environment` で下限を指定する                             |
+| UI             | `material_ui`(Material 3)                                   | `package:flutter/material.dart` は非推奨のため使わない                                             |
+| HTTP 通信      | `http`                                                      | 共通クライアントは `lib/shared/api/api_client.dart`                                                |
+| 設定値         | `--dart-define` / `flutter_dotenv`(`.env`)                  | 「3. 設定値」参照                                                                                  |
+| 認証           | `flutter_web_auth_2`(Cognito Hosted UI)、`crypto`(PKCE)     | Authorization Code Grant + PKCE                                                                    |
+| 機密情報の保存 | `flutter_secure_storage`                                    | JWT を保存する                                                                                     |
+| ログ           | `logger`                                                    | 共通ロガーは `lib/shared/logging/app_logger.dart` の `appLogger`                                   |
+| 日付・数値書式 | `intl`                                                      |                                                                                                    |
+| 状態管理       | `setState`                                                  | 画面遷移は作業領域の `Navigator` で `push` / `pop` する(structure.md「3. 画面の実装パターン」参照) |
+| 静的解析       | `flutter_lints`                                             | 設定は `analysis_options.yaml`                                                                     |
+| テスト         | `flutter_test`、`package:http/testing.dart` の `MockClient` |                                                                                                    |
 
 ## 2. 環境
 
-| 環境 | 接続先 API | 認証 |
-|---|---|---|
-| local | `fasse_back`(`http://localhost:8080`) | 認証無効モード(`DISABLE_AUTH=true`) |
-| stg | `fasse_infra` の stg API Gateway | AccessKey(ローカル実行時)/ Cognito(AWS ホスト時) |
-| prod | 未構築 | - |
+| 環境  | 接続先 API                            | 認証                                             |
+| ----- | ------------------------------------- | ------------------------------------------------ |
+| local | `fasse_back`(`http://localhost:8080`) | 認証無効モード(`DISABLE_AUTH=true`)              |
+| stg   | `fasse_infra` の stg API Gateway      | AccessKey(ローカル実行時)/ Cognito(AWS ホスト時) |
+| prod  | 未構築                                | -                                                |
 
 - VS Code の起動構成(`.vscode/launch.json`)に「fasse_back 接続 (localhost:8080)」と「stg 接続」を用意している
-- ローカル実行時は `http://localhost:5000` で起動する。Cognito の `redirect_uri` は起動中のオリジン(`<origin>/auth_callback.html`)から組み立てるため、Cognito App Client に登録した Callback URL とオリジンを一致させる
+- ローカル実行時は `http://localhost:5050` で起動する。Cognito の `redirect_uri` は起動中のオリジン(`<origin>/auth_callback.html`)から組み立てるため、Cognito App Client に登録した Callback URL とオリジンを一致させる
 
 ## 3. 設定値
 
-| キー | 注入方法 | 優先順位・既定値 |
-|---|---|---|
-| `API_BASE_URL` | `--dart-define` / `.env` | `--dart-define` > `.env` > `http://localhost:8080` |
-| `COGNITO_DOMAIN` | `--dart-define` / `.env` | `--dart-define` > `.env` |
-| `COGNITO_CLIENT_ID` | `--dart-define` / `.env` | `--dart-define` > `.env` |
-| `ACCESS_KEY` | `.env` のみ | 未設定の場合は Cognito ログインへ進む |
-| `DISABLE_AUTH` | `--dart-define` のみ | リリースビルドでは指定しても常に無効 |
+| キー                | 注入方法                 | 優先順位・既定値                                   |
+| ------------------- | ------------------------ | -------------------------------------------------- |
+| `API_BASE_URL`      | `--dart-define` / `.env` | `--dart-define` > `.env` > `http://localhost:8080` |
+| `COGNITO_DOMAIN`    | `--dart-define` / `.env` | `--dart-define` > `.env`                           |
+| `COGNITO_CLIENT_ID` | `--dart-define` / `.env` | `--dart-define` > `.env`                           |
+| `ACCESS_KEY`        | `.env` のみ              | 未設定の場合は Cognito ログインへ進む              |
+| `DISABLE_AUTH`      | `--dart-define` のみ     | リリースビルドでは指定しても常に無効               |
 
 - 設定値の読み込みは `lib/config/app_config.dart`(`AppConfig`)に集約する
 - `API_BASE_URL` は末尾に `/` を付けずに指定する(API のパスは `/items` のように `/` から始まり、そのまま連結するため)
@@ -63,12 +63,12 @@ flutter test
 flutter test --coverage
 
 # local (fasse_back に接続、認証なし)
-flutter run -d web-server --web-port=5000 \
+flutter run -d web-server --web-port=5050 \
   --dart-define=API_BASE_URL=http://localhost:8080 \
   --dart-define=DISABLE_AUTH=true
 
 # stg に接続
-flutter run -d web-server --web-port=5000 \
+flutter run -d web-server --web-port=5050 \
   --dart-define=API_BASE_URL=https://<api-id>.execute-api.<region>.amazonaws.com/stg
 
 # stg 向けビルド
